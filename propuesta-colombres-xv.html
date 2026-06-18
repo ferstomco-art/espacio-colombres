@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espacio Colombres · Propuesta Cumple XV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#F8F4EC;        /* base cálida (Lucena) */
+    --cream:#FBF8F2;
+    --sand:#EFE7D8;
+    --gold:#B5894E;         /* dorado Colombres */
+    --gold-soft:#C9A368;
+    --ink:#161412;          /* negro (detalles) */
+    --charcoal:#2A2622;
+    --text:#3D3833;
+    --muted:#8A7F70;
+    --line:#E2D6C2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Montserrat',sans-serif;
+    color:var(--text);
+    background:#cfc4b2;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;
+  }
+  .page{
+    width:820px;
+    margin:32px auto;
+    background:var(--cream);
+    box-shadow:0 24px 60px rgba(0,0,0,.18);
+    overflow:hidden;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:linear-gradient(160deg,#1d1916 0%, #2c2620 55%, #221d18 100%);
+    color:var(--ivory);
+    text-align:center;
+    padding:52px 48px 46px;
+    position:relative;
+  }
+  .hero::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+  .crest{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--gold-soft);letter-spacing:2px;margin-bottom:10px;}
+  .brand{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:600;
+    font-size:52px;
+    line-height:1.0;
+    letter-spacing:3px;
+    color:var(--ivory);
+  }
+  .brand small{display:block;font-size:14px;letter-spacing:8px;color:var(--gold-soft);margin-top:10px;font-family:'Montserrat';font-weight:400;}
+  .rule{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px 0 16px;}
+  .rule span{height:1px;width:70px;background:var(--gold);opacity:.6;}
+  .rule b{color:var(--gold-soft);font-size:11px;letter-spacing:4px;font-weight:500;}
+  .propuesta-label{font-size:12px;letter-spacing:6px;color:var(--gold-soft);}
+  .propuesta-title{font-family:'Cormorant Garamond',serif;font-size:46px;letter-spacing:6px;margin-top:4px;}
+  .tagline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:#e9dcc6;margin-top:14px;}
+  .tagline2{font-size:13px;color:#cdbfa8;max-width:430px;margin:8px auto 0;font-weight:300;}
+
+  /* ---------- PRECIO ---------- */
+  .price-wrap{padding:34px 48px 8px;text-align:center;background:var(--cream);}
+  .price-box{
+    border:1px solid var(--gold);
+    border-radius:6px;
+    display:inline-block;
+    padding:22px 54px;
+    position:relative;
+  }
+  .price-base{font-size:12px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;}
+  .price-amount{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:64px;color:var(--gold);line-height:1;margin:4px 0;}
+  .price-per{font-size:12px;letter-spacing:4px;color:var(--charcoal);}
+  .price-tag{display:inline-block;background:var(--ink);color:var(--gold-soft);font-size:11px;letter-spacing:4px;padding:7px 22px;border-radius:3px;margin-top:14px;}
+  .price-note{font-size:12px;color:var(--muted);margin-top:14px;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:16px;}
+
+  /* ---------- LAYOUT 2 COL ---------- */
+  .body{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+  .col{padding:34px 40px;}
+  .col.left{border-right:1px solid var(--line);}
+
+  .section-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:24px;
+    letter-spacing:2px;
+    color:var(--ink);
+    text-transform:uppercase;
+    display:flex;align-items:center;gap:12px;
+    margin-bottom:18px;
+  }
+  .section-title::after{content:"";flex:1;height:1px;background:var(--line);}
+
+  /* includes grid */
+  .includes{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+  .inc{display:flex;align-items:flex-start;gap:9px;font-size:12.5px;color:var(--text);}
+  .inc .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:6px;flex-shrink:0;}
+
+  /* catering blocks */
+  .cat-block{margin-bottom:18px;}
+  .cat-head{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:17px;letter-spacing:1px;color:var(--gold);text-transform:uppercase;display:flex;align-items:center;gap:10px;}
+  .cat-head .ic{font-size:14px;}
+  .cat-head::after{content:"";flex:1;height:1px;border-top:1px dotted var(--line);}
+  .cat-list{list-style:none;margin:7px 0 0;padding-left:2px;}
+  .cat-list li{font-size:12.5px;color:var(--text);padding:2px 0;position:relative;padding-left:14px;}
+  .cat-list li::before{content:"·";position:absolute;left:2px;color:var(--gold);font-weight:700;}
+  .cat-sub{font-size:12px;color:var(--muted);font-style:italic;margin-top:4px;}
+
+  /* brindis / fin de fiesta cards */
+  .card-dark{background:var(--ink);color:var(--ivory);border-radius:6px;padding:18px 22px;margin-top:18px;text-align:center;}
+  .card-dark h4{font-family:'Cormorant Garamond',serif;font-size:18px;letter-spacing:3px;color:var(--gold-soft);margin-bottom:8px;text-transform:uppercase;}
+  .card-dark p{font-size:12px;color:#e6dac6;font-weight:300;}
+  .card-fin{display:flex;align-items:center;justify-content:center;gap:10px;}
+  .card-fin .pz{font-size:22px;}
+  .card-fin .ff-label{font-size:10px;letter-spacing:4px;color:var(--gold-soft);}
+  .card-fin .ff-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;color:var(--ivory);}
+
+  /* adicionales */
+  .add-band{background:var(--sand);padding:26px 40px;text-align:center;}
+  .add-band .section-title{justify-content:center;}
+  .add-band .section-title::after,.add-band .section-title::before{display:none;}
+  .add-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:6px;}
+  .chip{background:var(--cream);border:1px solid var(--gold-soft);color:var(--charcoal);font-size:11.5px;letter-spacing:.5px;padding:7px 16px;border-radius:20px;}
+
+  /* footer / contacto */
+  .footer{background:linear-gradient(160deg,#221d18,#2c2620);color:var(--ivory);padding:30px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  .footer .f-brand{font-family:'Cormorant Garamond',serif;font-size:30px;letter-spacing:3px;color:var(--gold-soft);}
+  .footer .f-brand small{display:block;font-size:10px;letter-spacing:5px;color:#cdbfa8;font-family:'Montserrat';margin-top:4px;}
+  .contact{font-size:13px;}
+  .contact div{display:flex;align-items:center;gap:10px;margin:6px 0;color:#e9dcc6;}
+  .contact .ci{width:26px;height:26px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--gold-soft);}
+
+  @media print{
+    body{background:#fff;}
+    .page{margin:0;width:100%;box-shadow:none;}
+    @page{size:A4;margin:0;}
+  }
+  @media(max-width:840px){
+    .page{width:100%;margin:0;}
+    .body{grid-template-columns:1fr;}
+    .col.left{border-right:none;border-bottom:1px solid var(--line);}
+    .brand{font-size:40px;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="crest">&#10070;</div>
+    <div class="brand">ESPACIO COLOMBRES<small>E V E N T O S</small></div>
+    <div class="rule"><span></span><b>PROPUESTA</b><span></span></div>
+    <div class="propuesta-title">CUMPLE XV</div>
+    <p class="tagline">Viví una noche única en Espacio Colombres.</p>
+    <p class="tagline2">Todo incluido para que solo te ocupes de disfrutar.</p>
+  </header>
+
+  <!-- PRECIO -->
+  <section class="price-wrap">
+    <div class="price-box">
+      <div class="price-base">Base 80 adultos</div>
+      <div class="price-amount">$92.000</div>
+      <div class="price-per">POR PERSONA</div>
+      <div class="price-tag">TODO INCLUIDO</div>
+    </div>
+    <p class="price-note">Menores hasta 12 años abonan el 50%</p>
+  </section>
+
+  <!-- BODY 2 COLUMNAS -->
+  <div class="body">
+
+    <!-- IZQUIERDA: incluye -->
+    <div class="col left">
+      <div class="section-title">El evento incluye</div>
+      <div class="includes">
+        <div class="inc"><span class="dot"></span>7 horas de evento</div>
+        <div class="inc"><span class="dot"></span>Coordinación</div>
+        <div class="inc"><span class="dot"></span>DJ</div>
+        <div class="inc"><span class="dot"></span>Salón climatizado</div>
+        <div class="inc"><span class="dot"></span>Galería cubierta</div>
+        <div class="inc"><span class="dot"></span>Espacio al aire libre</div>
+        <div class="inc"><span class="dot"></span>Baño para movilidad reducida</div>
+        <div class="inc"><span class="dot"></span>Barra de tragos</div>
+        <div class="inc"><span class="dot"></span>Pista de baile</div>
+        <div class="inc"><span class="dot"></span>Luces robóticas</div>
+        <div class="inc"><span class="dot"></span>Sonido profesional</div>
+        <div class="inc"><span class="dot"></span>Láser y máquina de humo</div>
+        <div class="inc"><span class="dot"></span>Pantalla y proyector</div>
+        <div class="inc"><span class="dot"></span>WiFi</div>
+        <div class="inc"><span class="dot"></span>Grupo electrógeno</div>
+        <div class="inc"><span class="dot"></span>Vajilla</div>
+        <div class="inc"><span class="dot"></span>Mantelería</div>
+        <div class="inc"><span class="dot"></span>Centros de mesa</div>
+        <div class="inc"><span class="dot"></span>Camareros</div>
+        <div class="inc"><span class="dot"></span>Personal de cocina</div>
+        <div class="inc"><span class="dot"></span>Ambientación básica</div>
+      </div>
+
+      <div class="card-dark" style="margin-top:26px;">
+        <h4>Para el brindis</h4>
+        <p>Tarta lima · Havanet · box variedad degustación · Rogel · brownie con crema y frutos rojos · café.</p>
+      </div>
+
+      <div class="card-dark card-fin">
+        <span class="pz">&#127829;</span>
+        <div>
+          <div class="ff-label">FIN DE FIESTA</div>
+          <div class="ff-title">show de pizzas</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DERECHA: catering -->
+    <div class="col">
+      <div class="section-title">Catering</div>
+
+      <div class="cat-block">
+        <div class="cat-head"><span class="ic">&#127864;</span>Recepción</div>
+        <ul class="cat-list">
+          <li>Shots</li>
+          <li>Calamares a la provenzal</li>
+          <li>Copa de camarones</li>
+          <li>Hummus acompañado de pan árabe</li>
+          <li>Ensalada Tabule</li>
+        </ul>
+      </div>
+
+      <div class="cat-block">
+        <div class="cat-head"><span class="ic">&#127790;</span>Tacos</div>
+        <ul class="cat-list">
+          <li>Pollo con verduras al vapor</li>
+          <li>Bondiola braseada con cheddar, panceta crispy y cebollas caramelizadas</li>
+          <li>Shawarma de carne</li>
+        </ul>
+      </div>
+
+      <div class="cat-block">
+        <div class="cat-head"><span class="ic">&#129360;</span>Empanadas</div>
+        <ul class="cat-list">
+          <li>Carne frita</li>
+          <li>Pollo</li>
+          <li>Jamón y queso</li>
+          <li>Caprese</li>
+          <li>Verdura</li>
+        </ul>
+      </div>
+
+      <div class="cat-block">
+        <div class="cat-head"><span class="ic">&#127830;</span>Pernil de cerdo</div>
+        <ul class="cat-list">
+          <li>Con variedad de salsas: barbacoa, crema de verdeo y salsa criolla</li>
+        </ul>
+      </div>
+
+      <div class="cat-block">
+        <div class="cat-head"><span class="ic">&#127869;</span>Principal</div>
+        <ul class="cat-list">
+          <li>Cazuelas</li>
+          <li>Chop suey de vegetales con pollo teriyaki</li>
+          <li>Ñoquis con salsa rosa o salsa bolognesa</li>
+        </ul>
+      </div>
+
+      <div class="cat-block">
+        <div class="cat-head"><span class="ic">&#127846;</span>Postre</div>
+        <ul class="cat-list">
+          <li>Copa helada de crema americana y frutos rojos</li>
+        </ul>
+      </div>
+
+      <div class="cat-block">
+        <div class="cat-head"><span class="ic">&#127867;</span>Bebidas</div>
+        <ul class="cat-list">
+          <li>Sin alcohol</li>
+          <li>Agua mineral</li>
+          <li>Cerveza</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADICIONALES -->
+  <section class="add-band">
+    <div class="section-title">Consultá por adicionales</div>
+    <div class="add-chips">
+      <span class="chip">Ambientación</span>
+      <span class="chip">Shows</span>
+      <span class="chip">Barra de tragos</span>
+      <span class="chip">Otras propuestas de catering</span>
+      <span class="chip">Cabina de fotos</span>
+      <span class="chip">Cabina 360°</span>
+      <span class="chip">Glitter</span>
+      <span class="chip">Shimmer</span>
+      <span class="chip">Letras con luces</span>
+      <span class="chip">Mesa principal y sillón</span>
+      <span class="chip">Robot LED</span>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <footer class="footer">
+    <div class="f-brand">ESPACIO COLOMBRES<small>LOMAS DE ZAMORA</small></div>
+    <div class="contact">
+      <div><span class="ci">&#9783;</span> @espaciocolombreslomas</div>
+      <div><span class="ci">&#9742;</span> WhatsApp 11 3602-7385</div>
+      <div><span class="ci">&#9678;</span> Colombres 925 · Lomas de Zamora</div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
